@@ -2,7 +2,8 @@
 
 Hệ thống Backend mạnh mẽ hỗ trợ quản lý đặt bàn bida, xử lý thanh toán và cập nhật trạng thái thời gian thực.
 
-## 🚀 Công nghệ sử dụng
+## Công nghệ sử dụng
+
 - **Framework:** .NET 10.0 Web API
 - **Database:** SQL Server
 - **ORM:** Entity Framework Core
@@ -10,25 +11,29 @@ Hệ thống Backend mạnh mẽ hỗ trợ quản lý đặt bàn bida, xử l�
 - **Real-time:** SignalR Hubs
 - **Validation:** FluentValidation patterns
 
-## 🛠 Hướng dẫn cài đặt
+## Hướng dẫn cài đặt
 
 ### Yêu cầu môi trường
+
 - .NET 10 SDK
 - SQL Server
 - `dotnet-ef` CLI tool
 
 1. **Clone repository**
+
    ```bash
    git clone https://github.com/phunguyen2005/BE_Cuemasters.git
    cd BE_Cuemasters
    ```
 
 2. **Khôi phục package**
+
    ```bash
    dotnet restore
    ```
 
 3. **Cài `dotnet ef` nếu máy chưa có**
+
    ```bash
    dotnet tool install --global dotnet-ef
    ```
@@ -66,11 +71,13 @@ Hệ thống Backend mạnh mẽ hỗ trợ quản lý đặt bàn bida, xử l�
    - `Cors:AllowedOrigins`: domain frontend nếu khác mặc định.
 
 5. **Chạy migration để tạo/cập nhật database**
+
    ```bash
    dotnet ef database update
    ```
 
 6. **Khởi động ứng dụng**
+
    ```bash
    dotnet run
    ```
@@ -79,10 +86,12 @@ Hệ thống Backend mạnh mẽ hỗ trợ quản lý đặt bàn bida, xử l�
    - `https://localhost:xxxx/swagger` hoặc `http://localhost:xxxx/swagger`
 
 ### Lưu ý
+
 - Nếu chạy bằng .NET 9 SDK, project sẽ lỗi vì hiện tại đang target `net10.0`.
 - Chuỗi kết nối mặc định trong `appsettings.json` dùng `Trusted_Connection=True`, phù hợp chủ yếu với môi trường Windows cục bộ.
 
 ## 📡 API Endpoints chính
+
 - `POST /api/auth/login`: Đăng nhập & cấp token.
 - `GET /api/tables`: Lấy danh sách bàn & trạng thái thời gian thực.
 - `POST /api/bookings`: Đặt bàn mới.

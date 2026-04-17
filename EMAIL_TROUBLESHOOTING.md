@@ -5,9 +5,9 @@
 ### Triệu chứng
 
 ```
-cuemasters.email.send: ✅ 0 messages (normal)
-cuemasters.email.retry: ⚠️  2 messages (waiting)
-cuemasters.email.dead: ❌ 1 message (failed)
+cuemasters.email.send: 0 messages (normal)
+cuemasters.email.retry: 2 messages (waiting)
+cuemasters.email.dead: 1 message (failed)
 ```
 
 ### Nguyên nhân Phổ Biến
@@ -189,10 +189,10 @@ curl -u guest:guest -X GET \
 docker run -it --rm alpine/flmail \
   --host smtp.gmail.com \
   --port 587 \
-  --user quocthoai2306@gmail.com \
+  --user example@gmail.com \
   --pass 'your_app_password' \
-  --from quocthoai2306@gmail.com \
-  --to quocthoai2306@gmail.com \
+  --from example@gmail.com \
+  --to example@gmail.com \
   --subject "Test" \
   --body "Test email"
 ```

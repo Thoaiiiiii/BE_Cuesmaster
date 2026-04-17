@@ -18,9 +18,9 @@ docker-compose up -d
 
 Tất cả services sẽ khởi động tự động:
 
-- ✅ SQL Server 2022 (Port 1434)
-- ✅ RabbitMQ 3.13 (Ports 5672, 15672)
-- ✅ .NET 10 API (Port 9080)
+- SQL Server 2022 (Port 1434)
+- RabbitMQ 3.13 (Ports 5672, 15672)
+- .NET 10 API (Port 9080)
 
 ### Kiểm tra Status
 
@@ -29,7 +29,7 @@ docker-compose ps
 docker-compose logs -f api
 ```
 
-## 📍 Truy cập dịch vụ
+## Truy cập dịch vụ
 
 ### API
 
@@ -46,7 +46,7 @@ docker-compose logs -f api
 | RabbitMQ AMQP    | 5672  | amqp://localhost:5672  |
 | SQL Server       | 1434  | localhost:1434         |
 
-## 📧 Email System via Message Queue
+## Email System via Message Queue
 
 ### Kiến trúc
 
@@ -113,7 +113,7 @@ curl -X POST http://localhost:9080/api/email/send-direct \
   }'
 ```
 
-## 🐳 Quản lý Docker
+## Quản lý Docker
 
 ### View Logs
 
@@ -149,7 +149,7 @@ docker-compose down -v
 docker-compose up --build -d
 ```
 
-## 🧪 Test với Postman
+## Test với Postman
 
 ### Import Collection
 
@@ -164,7 +164,7 @@ docker-compose up --build -d
 3. **Monitor RabbitMQ** - Theo dõi queue tại http://localhost:15672 (guest/guest)
 4. **Check Logs** - Xem processing `docker-compose logs api`
 
-## 🔗 Database Connection
+## Database Connection
 
 ### Credentials
 
@@ -181,7 +181,7 @@ Login: sa
 Password: YourPassword@123
 ```
 
-## 🔄 Background Services
+## Background Services
 
 ### EmailMessageConsumerWorker
 
@@ -227,7 +227,7 @@ docker-compose logs rabbitmq
 docker-compose restart rabbitmq
 ```
 
-## 📊 Tech Stack
+## Tech Stack
 
 - **Runtime:** .NET 10.0
 - **Framework:** ASP.NET Core
@@ -237,7 +237,7 @@ docker-compose restart rabbitmq
 - **Real-time:** SignalR
 - **ORM:** Entity Framework Core 10.0
 
-## 🔐 Security
+## Security
 
 ### JWT
 
@@ -250,7 +250,7 @@ docker-compose restart rabbitmq
 - http://localhost:5173 (Vite)
 - http://localhost:3000 (React)
 
-## 📝 Main API Endpoints
+## Main API Endpoints
 
 ### Public
 
@@ -267,7 +267,7 @@ docker-compose restart rabbitmq
 - `PUT /api/reservations/{id}/reschedule` - Reschedule
 - ... 50+ more endpoints
 
-## 📂 Important Files
+## Important Files
 
 - `docker-compose.yml` - Services configuration
 - `Dockerfile` - .NET 10 image build
@@ -275,7 +275,7 @@ docker-compose restart rabbitmq
 - `DOCKER_SETUP.md` - Detailed Docker guide
 - `CueMasters_Email_API.postman_collection.json` - Postman tests
 
-## 🆙 Update Code
+## Update Code
 
 ### Khi thay đổi code
 
@@ -289,9 +289,9 @@ docker-compose restart api
 
 ## 🎯 Next Steps
 
-1. ✅ Docker Compose chạy với .NET 10
-2. ✅ SQL Server kết nối
-3. ✅ RabbitMQ queue hoạt động
-4. 🔄 Configure SMTP email
-5. 🔄 Deploy migrations database
-6. 🔄 Test các endpoints khác
+Docker Compose chạy với .NET 10
+SQL Server kết nối
+RabbitMQ queue hoạt động
+Configure SMTP email
+Deploy migrations database
+Test các endpoints khác

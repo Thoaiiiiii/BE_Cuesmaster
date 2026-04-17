@@ -5,53 +5,53 @@ cd "$(dirname "$0")" || exit 1
 
 case "$1" in
   start)
-    echo "🚀 Starting CueMasters services..."
+    echo "Starting CueMasters services..."
     docker-compose up -d
     sleep 3
     docker-compose ps
     echo ""
-    echo "✅ Services started!"
-    echo "📍 API: http://localhost:9080"
-    echo "📍 RabbitMQ: http://localhost:15672 (guest/guest)"
+    echo "Services started!"
+    echo "API: http://localhost:9080"
+    echo "RabbitMQ: http://localhost:15672 (guest/guest)"
     ;;
   
   stop)
-    echo "🛑 Stopping CueMasters services..."
+    echo "Stopping CueMasters services..."
     docker-compose down
-    echo "✅ Services stopped!"
+    echo "Services stopped!"
     ;;
   
   restart)
-    echo "🔄 Restarting CueMasters services..."
+    echo "Restarting CueMasters services..."
     docker-compose restart
     sleep 3
     docker-compose ps
     ;;
   
   rebuild)
-    echo "🏗️  Rebuilding Docker images..."
+    echo "Rebuilding Docker images..."
     docker-compose down
     docker-compose up --build -d
     sleep 5
     docker-compose ps
-    echo "✅ Rebuild complete!"
+    echo "Rebuild complete!"
     ;;
   
   logs)
-    echo "📋 Showing logs (Press Ctrl+C to exit)..."
+    echo "Showing logs (Press Ctrl+C to exit)..."
     docker-compose logs -f "${2:-api}"
     ;;
   
   status)
-    echo "📊 Service Status:"
+    echo "Service Status:"
     docker-compose ps
     echo ""
     echo "Testing API..."
-    curl -s http://localhost:9080/api/email/status | grep -q "isEnabled" && echo "✅ API is responding" || echo "❌ API is not responding"
+    curl -s http://localhost:9080/api/email/status | grep -q "isEnabled" && echo "API is responding" || echo "❌ API is not responding"
     ;;
   
   test-email)
-    echo "📧 Testing email endpoint..."
+    echo "Testing email endpoint..."
     curl -X POST http://localhost:9080/api/email/send-test \
       -H "Content-Type: application/json" \
       -d '{
@@ -63,18 +63,18 @@ case "$1" in
     ;;
   
   clean)
-    echo "🧹 Cleaning up (removing data volumes)..."
+    echo "Cleaning up (removing data volumes)..."
     docker-compose down -v
-    echo "✅ Cleanup complete!"
+    echo "Cleanup complete!"
     ;;
   
   shell-api)
-    echo "🐚 Opening shell in API container..."
+    echo "Opening shell in API container..."
     docker exec -it cuemasters-api /bin/sh
     ;;
   
   shell-db)
-    echo "🐚 Opening SQL Server sqlcmd..."
+    echo "Opening SQL Server sqlcmd..."
     docker exec -it cuemasters-db /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P YourPassword@123
     ;;
   

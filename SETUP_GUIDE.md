@@ -85,20 +85,20 @@ docker-compose logs -f api
 
 ## Important Notes
 
-⚠️ **Security:**
+**Security:**
 
 - `.env` is in `.gitignore` - NEVER commit sensitive data
 - Use `.env.example` for template only
 - Rotate passwords regularly
 - Use strong, unique passwords
 
-🔐 **Credentials:**
+**Credentials:**
 
 - Database: SA password must be 8+ chars, mix of upper/lower/numbers/special
 - Gmail: Use App Password (16 chars), NOT your Gmail password
 - JWT Secret: Generate new for each environment (dev/staging/prod)
 
-📝 **Configuration Files:**
+**Configuration Files:**
 
 - `.env` - Local development (ignored by git)
 - `.env.example` - Template for developers (COMMITTED to git)
@@ -146,11 +146,11 @@ BE_Cuemasters/
 
 ## Next Steps
 
-1. ✅ Copy `.env.example` to `.env`
-2. ✅ Fill in sensitive values
-3. ✅ Run `docker-compose up -d`
-4. ✅ Test endpoints
-5. ✅ Push to GitHub (`.env` will NOT be included)
+1. Copy `.env.example` to `.env`
+2. Fill in sensitive values
+3. Run `docker-compose up -d`
+4. Test endpoints
+5. Push to GitHub (`.env` will NOT be included)
 
 ## Documentation
 

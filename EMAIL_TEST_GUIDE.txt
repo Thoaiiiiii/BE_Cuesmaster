@@ -2,15 +2,15 @@
 
 cat << 'EOF'
 
-╔════════════════════════════════════════════════════════════════╗
-║         🚀 HƯỚNG DẪN TEST EMAIL TỚI GMAIL THẬT 🚀            ║
-╚════════════════════════════════════════════════════════════════╝
 
-📧 Email để test: quocthoai2306@gmail.com
+HƯỚNG DẪN TEST EMAIL TỚI GMAIL THẬT
 
-╔════════════════════════════════════════════════════════════════╗
-║          BƯỚC 1: LẤY GMAIL APP PASSWORD                        ║
-╚════════════════════════════════════════════════════════════════╝
+
+Email để test: example@gmail.com
+
+
+BƯỚC 1: LẤY GMAIL APP PASSWORD
+
 
 1. Bật 2-Factor Authentication:
    https://myaccount.google.com/security
@@ -25,11 +25,11 @@ cat << 'EOF'
 
 Ví dụ: abcd efgh ijkl mnop → abcdefghijklmnop
 
-╔════════════════════════════════════════════════════════════════╗
-║          BƯỚC 2: CẬP NHẬT .env FILE                           ║
-╚════════════════════════════════════════════════════════════════╝
 
-Mở file: /home/quocthoaii/BE_Cuemasters/.env
+BƯỚC 2: CẬP NHẬT .env FILE
+
+
+Mở file: BE_Cuemasters/.env
 
 Tìm dòng:
   EMAIL_PASSWORD=your_app_password_here
@@ -39,11 +39,11 @@ Thay bằng:
 
 (Thay abcdefghijklmnop bằng password của bạn)
 
-╔════════════════════════════════════════════════════════════════╗
-║          BƯỚC 3: RESTART API                                  ║
-╚════════════════════════════════════════════════════════════════╝
 
-cd /home/quocthoaii/BE_Cuemasters
+BƯỚC 3: RESTART API
+
+
+/BE_Cuemasters
 
 # Option A: Dùng script tự động
 ./test-email.sh 'abcdefghijklmnop'
@@ -52,9 +52,9 @@ cd /home/quocthoaii/BE_Cuemasters
 docker-compose restart api
 sleep 10
 
-╔════════════════════════════════════════════════════════════════╗
-║          BƯỚC 4: TEST EMAIL                                   ║
-╚════════════════════════════════════════════════════════════════╝
+
+BƯỚC 4: TEST EMAIL
+
 
 # Test 1: Check email service enabled
 curl http://localhost:9080/api/email/status
@@ -69,7 +69,7 @@ Expected response:
 curl -X POST http://localhost:9080/api/email/send-direct \
   -H "Content-Type: application/json" \
   -d '{
-    "toEmail": "quocthoai2306@gmail.com",
+    "toEmail": "example@gmail.com",
     "subject": "Test Email from CueMasters",
     "body": "This is a test email from Docker"
   }'
@@ -78,7 +78,7 @@ curl -X POST http://localhost:9080/api/email/send-direct \
 curl -X POST http://localhost:9080/api/email/send-test \
   -H "Content-Type: application/json" \
   -d '{
-    "toEmail": "quocthoai2306@gmail.com",
+    "toEmail": "example@gmail.com",
     "customerName": "Test User",
     "bookingDate": "2026-04-25",
     "startTime": "14:00:00",
@@ -86,11 +86,11 @@ curl -X POST http://localhost:9080/api/email/send-test \
     "tableType": "Pool"
   }'
 
-╔════════════════════════════════════════════════════════════════╗
-║          BƯỚC 5: KIỂM TRA KẾT QUẢ                            ║
-╚════════════════════════════════════════════════════════════════╝
 
-1. Kiểm tra Gmail inbox: quocthoai2306@gmail.com
+BƯỚC 5: KIỂM TRA KẾT QUẢ
+
+
+1. Kiểm tra Gmail inbox: example@gmail.com
    - Spam folder nếu không thấy
    - Có thể delay 5-10 giây
 
@@ -103,9 +103,8 @@ curl -X POST http://localhost:9080/api/email/send-test \
 3. View API logs:
    docker-compose logs -f api
 
-╔════════════════════════════════════════════════════════════════╗
-║          🔍 TROUBLESHOOTING                                   ║
-╚════════════════════════════════════════════════════════════════╝
+TROUBLESHOOTING
+
 
 ❌ "Invalid credentials"
    → Check 2FA bật chưa
@@ -127,9 +126,8 @@ curl -X POST http://localhost:9080/api/email/send-test \
    → Kiểm tra logs lỗi
    → Restart API
 
-╔════════════════════════════════════════════════════════════════╗
-║          📚 POSTMAN COLLECTION TEST                           ║
-╚════════════════════════════════════════════════════════════════╝
+POSTMAN COLLECTION TEST
+
 
 1. Mở Postman
 2. Import file: CueMasters_Email_API.postman_collection.json
@@ -138,9 +136,9 @@ curl -X POST http://localhost:9080/api/email/send-test \
    - Send Direct Email (to Gmail)
    - Send Test Email (via Queue to Gmail)
 
-╔════════════════════════════════════════════════════════════════╗
-║          📊 ARCHITECTURE                                      ║
-╚════════════════════════════════════════════════════════════════╝
+
+ARCHITECTURE
+
 
 Test Email Request
         ↓
@@ -154,11 +152,11 @@ SmtpEmailSenderService
         ↓
 Gmail SMTP (smtp.gmail.com:587)
         ↓
-📧 Your Gmail Inbox
+Your Gmail Inbox
 
-╔════════════════════════════════════════════════════════════════╗
-║          🎯 QUICK COMMANDS                                    ║
-╚════════════════════════════════════════════════════════════════╝
+
+QUICK COMMANDS
+
 
 # Tất cả lệnh hữu ích
 docker-compose logs -f api                    # Watch logs
@@ -171,26 +169,18 @@ curl http://localhost:9080/swagger            # Swagger UI
 curl http://localhost:15672                   # RabbitMQ UI
 curl http://localhost:9080/api/email/status  # Email status
 
-╔════════════════════════════════════════════════════════════════╗
-║          ⚡ AUTO TEST SCRIPT                                  ║
-╚════════════════════════════════════════════════════════════════╝
+
+AUTO TEST SCRIPT
+
 
 Hoặc chạy script tự động:
 
 ./test-email.sh 'abcdefghijklmnop'
 
-Script sẽ:
-✅ Check API status
-✅ Restart with new settings
-✅ Verify email service enabled
-✅ Send direct email test
-✅ Send queue-based test
-✅ Check RabbitMQ queue
-✅ Show recent logs
 
-╔════════════════════════════════════════════════════════════════╗
-║          📖 DOCUMENTATION                                     ║
-╚════════════════════════════════════════════════════════════════╝
+
+DOCUMENTATION
+
 
 Đọc thêm:
   - GMAIL_SETUP.md - Chi tiết Gmail setup
@@ -198,16 +188,12 @@ Script sẽ:
   - README_DOCKER.md - Vietnamese guide
   - .env - Environment variables
 
-╔════════════════════════════════════════════════════════════════╗
-║          ✅ READY TO TEST!                                   ║
-╚════════════════════════════════════════════════════════════════╝
+
+READY TO TEST
+
 
 1. Get App Password từ Gmail
 2. Update .env file
 3. Restart API
 4. Test endpoints
 5. Check inbox!
-
-Good luck! 🚀
-
-EOF

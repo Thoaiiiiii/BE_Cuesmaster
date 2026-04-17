@@ -1,13 +1,13 @@
-## 🎉 Docker Setup Complete!
+## Docker Setup Complete!
 
-### ✅ Status
+### Status
 
 - **API Server:** Running on port 9080 (HTTP)
 - **SQL Server:** Running on port 1434
 - **RabbitMQ:** Running on ports 5672 (AMQP), 15672 (Web)
 - **All Services:** Healthy and connected
 
-### 🚀 Quick Commands
+### Quick Commands
 
 ```bash
 # Start services
@@ -27,7 +27,7 @@ curl http://localhost:9080/api/email/status
 docker-compose down
 ```
 
-### 📧 Email System Tests
+### Email System Tests
 
 #### Test 1: Check Email Service Status
 
@@ -62,7 +62,7 @@ Visit: http://localhost:15672
 - Password: guest
 - Check queue: `cuemasters.email.send`
 
-### 📍 Access Points
+### Access Points
 
 | Service           | URL                                         |
 | ----------------- | ------------------------------------------- |
@@ -73,7 +73,7 @@ Visit: http://localhost:15672
 | Send Test Email   | http://localhost:9080/api/email/send-test   |
 | Send Direct Email | http://localhost:9080/api/email/send-direct |
 
-### 💾 Database
+### Database
 
 - **Server:** localhost,1434
 - **Database:** BilliardsBookingDB
@@ -82,7 +82,7 @@ Visit: http://localhost:15672
 
 Connect with SQL Server Management Studio or DBeaver
 
-### 🐳 Docker Details
+### Docker Details
 
 **Images Used:**
 
@@ -100,7 +100,7 @@ Connect with SQL Server Management Studio or DBeaver
 
 - cuemasters-network (bridge)
 
-### 🔧 Configuration Files
+### Configuration Files
 
 - `docker-compose.yml` - Services orchestration
 - `Dockerfile` - Multi-stage .NET 10 build
@@ -109,7 +109,7 @@ Connect with SQL Server Management Studio or DBeaver
 - `README_DOCKER.md` - Vietnamese guide
 - `CueMasters_Email_API.postman_collection.json` - Postman tests
 
-### 🛠️ Common Tasks
+### Common Tasks
 
 **Rebuild after code changes:**
 
@@ -136,7 +136,7 @@ docker exec -it cuemasters-db /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -
 docker-compose down -v
 ```
 
-### 📊 Architecture
+### Architecture
 
 ```
 ┌─────────────────────────────────────────┐
@@ -154,14 +154,14 @@ docker-compose down -v
   SMTP / External Services
 ```
 
-### ⚡ Performance
+### Performance
 
 - **Cold Start:** ~15-20 seconds (first time)
 - **Warm Start:** ~5-10 seconds
 - **Memory Usage:** ~800MB (API) + 512MB (SQL) + 256MB (RabbitMQ)
 - **Disk Usage:** ~3GB (images) + 500MB (data)
 
-### 🔐 Production Notes
+### Production Notes
 
 For production deployment:
 
@@ -173,7 +173,7 @@ For production deployment:
 6. Setup proper logging/monitoring
 7. Configure SMTP credentials for email
 
-### 📝 Notes
+### Notes
 
 - Local .NET 9 ≠ Problem anymore! Using Docker with .NET 10
 - No need to restore/build locally
@@ -182,7 +182,7 @@ For production deployment:
 - Message queue auto-initializes topology
 - Background services auto-start
 
-### 🆘 Support
+### Support
 
 **If containers won't start:**
 
@@ -201,5 +201,3 @@ docker-compose down -v && docker-compose up -d  # Fresh start
 
 - Wait 30 seconds for SQL Server startup
 - Check: `docker-compose logs sqlserver`
-
-Happy coding! 🚀

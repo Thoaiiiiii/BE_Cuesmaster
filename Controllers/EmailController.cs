@@ -26,9 +26,7 @@ namespace BilliardsBooking.API.Controllers
             _logger = logger;
         }
 
-        /// <summary>
-        /// Send test reservation confirmation email via queue
-        /// </summary>
+
         [HttpPost("send-test")]
         [AllowAnonymous]
         public async Task<IActionResult> SendTestEmail([FromBody] TestEmailRequest request)
@@ -64,9 +62,7 @@ namespace BilliardsBooking.API.Controllers
             }
         }
 
-        /// <summary>
-        /// Send email directly (bypass queue)
-        /// </summary>
+        
         [HttpPost("send-direct")]
         [AllowAnonymous]
         public async Task<IActionResult> SendDirectEmail([FromBody] BilliardsBooking.API.DTOs.EmailMessage emailMessage)
@@ -103,9 +99,7 @@ namespace BilliardsBooking.API.Controllers
             }
         }
 
-        /// <summary>
-        /// Check email service status
-        /// </summary>
+        
         [HttpGet("status")]
         [AllowAnonymous]
         public IActionResult GetEmailServiceStatus()

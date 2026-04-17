@@ -28,9 +28,9 @@ Edit `.env` in your project root:
 EMAIL_ENABLED=true
 EMAIL_HOST=smtp.gmail.com
 EMAIL_PORT=587
-EMAIL_USERNAME=quocthoai2306@gmail.com
+EMAIL_USERNAME=example@gmail.com
 EMAIL_PASSWORD=abcdefghijklmnop
-EMAIL_FROM=quocthoai2306@gmail.com
+EMAIL_FROM=example@gmail.com
 EMAIL_FROM_NAME=CueMasters
 ```
 
@@ -51,7 +51,7 @@ docker-compose up -d
 curl -X POST http://localhost:9080/api/email/send-direct \
   -H "Content-Type: application/json" \
   -d '{
-    "toEmail": "quocthoai2306@gmail.com",
+    "toEmail": "example@gmail.com",
     "subject": "Test Email from CueMasters",
     "body": "This is a test email sent via Gmail SMTP from Docker"
   }'
@@ -106,7 +106,7 @@ docker-compose logs -f rabbitmq
 
 ## Security Notes
 
-⚠️ **Important:**
+**Important:**
 
 - Never commit `.env` to Git (already in .gitignore)
 - Use App Password, not your actual Gmail password
@@ -137,7 +137,7 @@ For async email sending via queue:
 curl -X POST http://localhost:9080/api/email/send-test \
   -H "Content-Type: application/json" \
   -d '{
-    "toEmail": "quocthoai2306@gmail.com",
+    "toEmail": "example@gmail.com",
     "customerName": "John Doe",
     "bookingDate": "2026-04-18",
     "startTime": "14:00",
