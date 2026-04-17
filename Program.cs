@@ -17,6 +17,10 @@ builder.Services.AddControllers()
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 builder.Services.AddSignalR();
+builder.Services.Configure<BilliardsBooking.API.Services.EmailSettings>(
+    builder.Configuration.GetSection("EmailSettings"));
+builder.Services.Configure<BilliardsBooking.API.Services.RabbitMqSettings>(
+    builder.Configuration.GetSection("RabbitMqSettings"));
 
 // DI Services
 builder.Services.AddScoped<BilliardsBooking.API.Services.IAuthService, BilliardsBooking.API.Services.AuthService>();
@@ -30,9 +34,13 @@ builder.Services.AddScoped<BilliardsBooking.API.Services.ICoachService, Billiard
 builder.Services.AddScoped<BilliardsBooking.API.Services.IFnBService, BilliardsBooking.API.Services.FnBService>();
 builder.Services.AddScoped<BilliardsBooking.API.Services.IMembershipService, BilliardsBooking.API.Services.MembershipService>();
 builder.Services.AddScoped<BilliardsBooking.API.Services.IPaymentService, BilliardsBooking.API.Services.PaymentService>();
+builder.Services.AddScoped<BilliardsBooking.API.Services.IEmailSenderService, BilliardsBooking.API.Services.SmtpEmailSenderService>();
+builder.Services.AddSingleton<BilliardsBooking.API.Services.IRabbitMqConnectionFactory, BilliardsBooking.API.Services.RabbitMqConnectionFactory>();
+builder.Services.AddScoped<BilliardsBooking.API.Services.IEmailMessagePublisher, BilliardsBooking.API.Services.RabbitMqEmailMessagePublisher>();
 
 // Background Services
 builder.Services.AddHostedService<BilliardsBooking.API.Services.NoShowWorker>();
+builder.Services.AddHostedService<BilliardsBooking.API.Services.EmailMessageConsumerWorker>();
 
 // Configure CORS
 var allowedOrigins = builder.Configuration.GetValue<string>("Cors:AllowedOrigins") ?? "http://localhost:5173,http://localhost:3000";

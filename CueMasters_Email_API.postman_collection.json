@@ -1,0 +1,101 @@
+{
+  "info": {
+    "_postman_id": "cuemasters-email-api",
+    "name": "CueMasters Email API Tests",
+    "description": "Test collection for Email API endpoints with RabbitMQ message queue",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Email Status",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:9080/api/email/status",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "9080",
+          "path": ["api", "email", "status"]
+        },
+        "description": "Check if email service is configured and enabled"
+      },
+      "response": []
+    },
+    {
+      "name": "Send Test Email (Via Queue)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"toEmail\": \"customer@example.com\",\n  \"customerName\": \"John Doe\",\n  \"bookingDate\": \"2026-04-25T14:00:00Z\",\n  \"startTime\": \"14:00:00\",\n  \"endTime\": \"15:00:00\",\n  \"tableType\": \"Pool\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:9080/api/email/send-test",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "9080",
+          "path": ["api", "email", "send-test"]
+        },
+        "description": "Publish a test reservation confirmation email to RabbitMQ queue. The EmailMessageConsumerWorker will process it."
+      },
+      "response": []
+    },
+    {
+      "name": "Send Direct Email (Bypass Queue)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"toEmail\": \"quocthoai2306@gmail.com\",\n  \"subject\": \"Test Email from CueMasters API\",\n  \"body\": \"This is a direct test email sent via Gmail SMTP from Docker.\\n\\nTimestamp: {{$timestamp}}\\n\\nIf you see this, email configuration is working correctly!\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:9080/api/email/send-direct",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "9080",
+          "path": ["api", "email", "send-direct"]
+        },
+        "description": "Send email directly via SMTP (Gmail) without using RabbitMQ. Requires EmailSettings configured with Gmail App Password."
+      },
+      "response": []
+    },
+    {
+      "name": "Send Test Email to Gmail (Via Queue)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"toEmail\": \"quocthoai2306@gmail.com\",\n  \"customerName\": \"Quốc Thoại\",\n  \"bookingDate\": \"2026-04-25T14:00:00Z\",\n  \"startTime\": \"14:00:00\",\n  \"endTime\": \"15:00:00\",\n  \"tableType\": \"Pool\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:9080/api/email/send-test",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "9080",
+          "path": ["api", "email", "send-test"]
+        },
+        "description": "Publish a reservation confirmation email to RabbitMQ queue and send to Gmail. Will be processed by EmailMessageConsumerWorker background service."
+      },
+      "response": []
+    }
+  ]
+}

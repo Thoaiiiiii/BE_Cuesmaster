@@ -29,15 +29,18 @@ namespace BilliardsBooking.API.Services
         private const decimal DepositAmount = 50_000m;
         private readonly AppDbContext _context;
         private readonly IAuditService _auditService;
+        private readonly IEmailMessagePublisher _emailMessagePublisher;
         private readonly IHubContext<TableStatusHub> _hubContext;
 
         public ReservationService(
             AppDbContext context,
             IAuditService auditService,
+            IEmailMessagePublisher emailMessagePublisher,
             IHubContext<TableStatusHub> hubContext)
         {
             _context = context;
             _auditService = auditService;
+            _emailMessagePublisher = emailMessagePublisher;
             _hubContext = hubContext;
         }
 
@@ -66,6 +69,17 @@ namespace BilliardsBooking.API.Services
             var activeMembership = await _context.UserMemberships
                 .Include(um => um.MembershipPlan)
                 .FirstOrDefaultAsync(um => um.UserId == userId && um.IsActive);
+
+            var customer = await _context.Users
+                .AsNoTracking()
+                .Where(u => u.Id == userId)
+                .Select(u => new { u.FullName, u.Email })
+                .FirstOrDefaultAsync();
+
+            if (customer == null)
+            {
+                return (false, "User not found.", null);
+            }
 
             var daysInAdvance = (request.BookingDate.Date - DateTime.UtcNow.Date).Days;
             var maxAdvanceDays = activeMembership?.MembershipPlan?.MaxAdvanceBookingDays ?? 0;
@@ -198,6 +212,18 @@ namespace BilliardsBooking.API.Services
                     reservation.Id.ToString(),
                     actorUserId ?? userId.ToString(),
                     newValue: new { depositPayment.Type, depositPayment.Amount, depositPayment.Status });
+
+                if (!string.IsNullOrWhiteSpace(customer.Email))
+                {
+                    await _emailMessagePublisher.PublishReservationConfirmationAsync(
+                        customer.Email,
+                        customer.FullName,
+                        reservation.Id,
+                        reservation.BookingDate,
+                        reservation.StartTime,
+                        reservation.EndTime,
+                        reservation.RequestedTableType);
+                }
 
                 await _context.SaveChangesAsync();
                 await transaction.CommitAsync();

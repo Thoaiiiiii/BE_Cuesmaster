@@ -32,12 +32,17 @@ launchSettings.json
 # ========================================
 # Environment & Secrets
 # ========================================
+.env
+.env.local
+.env.*.local
 appsettings.Development.json
 appsettings.Production.json
 appsettings.Staging.json
 *.pfx
 *.key
+*.pem
 secrets.json
+docker-compose.override.yml
 
 # ========================================
 # Database files
@@ -81,6 +86,47 @@ desktop.ini
 *.swo
 *~
 *.tmp
+
+# ========================================
+# Gmail & Email Configuration
+# ========================================
+GMAIL_SETUP.md.local
+email_credentials.txt
+gmail_app_password.txt
+
+# ========================================
+# Docker & Container Sensitive Data
+# ========================================
+.dockerignore
+docker-compose.*.yml
+!docker-compose.yml
+.env.production
+.env.staging
+
+# ========================================
+# Postman & API Testing
+# ========================================
+postman_environment.json
+postman_*.json
+!CueMasters_Email_API.postman_collection.json
+
+# ========================================
+# Sensitive Documentation
+# ========================================
+CREDENTIALS.md
+SECRETS.md
+*.credentials
+*.secret
+
+# ========================================
+# IDE User Settings
+# ========================================
+.vscode/settings.json
+.vscode/launch.json
+.vscode/extensions.json
+.idea/**
+!.idea/runConfigurations/
+!.idea/codeStyles/
 *.bak
 *.cache
 TestResults/

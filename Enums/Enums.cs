@@ -17,6 +17,7 @@ namespace BilliardsBooking.API.Enums
     public enum Specialty { Pool, Snooker, Carom, AllRound }
     public enum FnBCategory { Drinks, Snacks, Combos, MainCourse }
     public enum BenefitType { TableDiscount, PriorityBooking, FreeCoaching }
+    public enum EmailMessageType { ReservationConfirmed }
     public enum AuditAction
     {
         ReservationCreated,

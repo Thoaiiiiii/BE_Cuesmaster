@@ -1,0 +1,213 @@
+#!/usr/bin/env bash
+
+cat << 'EOF'
+
+╔════════════════════════════════════════════════════════════════╗
+║         🚀 HƯỚNG DẪN TEST EMAIL TỚI GMAIL THẬT 🚀            ║
+╚════════════════════════════════════════════════════════════════╝
+
+📧 Email để test: quocthoai2306@gmail.com
+
+╔════════════════════════════════════════════════════════════════╗
+║          BƯỚC 1: LẤY GMAIL APP PASSWORD                        ║
+╚════════════════════════════════════════════════════════════════╝
+
+1. Bật 2-Factor Authentication:
+   https://myaccount.google.com/security
+   → Chọn "2-Step Verification"
+   → Hoàn thành xác minh
+
+2. Lấy App Password:
+   https://myaccount.google.com/apppasswords
+   → Chọn: Mail / Windows PC
+   → Google sẽ tạo password 16 ký tự
+   → Copy password (bỏ spaces)
+
+Ví dụ: abcd efgh ijkl mnop → abcdefghijklmnop
+
+╔════════════════════════════════════════════════════════════════╗
+║          BƯỚC 2: CẬP NHẬT .env FILE                           ║
+╚════════════════════════════════════════════════════════════════╝
+
+Mở file: /home/quocthoaii/BE_Cuemasters/.env
+
+Tìm dòng:
+  EMAIL_PASSWORD=your_app_password_here
+
+Thay bằng:
+  EMAIL_PASSWORD=abcdefghijklmnop
+
+(Thay abcdefghijklmnop bằng password của bạn)
+
+╔════════════════════════════════════════════════════════════════╗
+║          BƯỚC 3: RESTART API                                  ║
+╚════════════════════════════════════════════════════════════════╝
+
+cd /home/quocthoaii/BE_Cuemasters
+
+# Option A: Dùng script tự động
+./test-email.sh 'abcdefghijklmnop'
+
+# Option B: Restart thủ công
+docker-compose restart api
+sleep 10
+
+╔════════════════════════════════════════════════════════════════╗
+║          BƯỚC 4: TEST EMAIL                                   ║
+╚════════════════════════════════════════════════════════════════╝
+
+# Test 1: Check email service enabled
+curl http://localhost:9080/api/email/status
+
+Expected response:
+{
+  "isEnabled": true,
+  "message": "Email service is active."
+}
+
+# Test 2: Send direct email (bypass queue)
+curl -X POST http://localhost:9080/api/email/send-direct \
+  -H "Content-Type: application/json" \
+  -d '{
+    "toEmail": "quocthoai2306@gmail.com",
+    "subject": "Test Email from CueMasters",
+    "body": "This is a test email from Docker"
+  }'
+
+# Test 3: Send via queue (async)
+curl -X POST http://localhost:9080/api/email/send-test \
+  -H "Content-Type: application/json" \
+  -d '{
+    "toEmail": "quocthoai2306@gmail.com",
+    "customerName": "Test User",
+    "bookingDate": "2026-04-25",
+    "startTime": "14:00:00",
+    "endTime": "15:00:00",
+    "tableType": "Pool"
+  }'
+
+╔════════════════════════════════════════════════════════════════╗
+║          BƯỚC 5: KIỂM TRA KẾT QUẢ                            ║
+╚════════════════════════════════════════════════════════════════╝
+
+1. Kiểm tra Gmail inbox: quocthoai2306@gmail.com
+   - Spam folder nếu không thấy
+   - Có thể delay 5-10 giây
+
+2. Monitor RabbitMQ queue:
+   http://localhost:15672
+   Username: guest
+   Password: guest
+   → Queues → cuemasters.email.send
+
+3. View API logs:
+   docker-compose logs -f api
+
+╔════════════════════════════════════════════════════════════════╗
+║          🔍 TROUBLESHOOTING                                   ║
+╚════════════════════════════════════════════════════════════════╝
+
+❌ "Invalid credentials"
+   → Check 2FA bật chưa
+   → Kiểm tra App Password có spaces không
+   → Copy lại password mới
+
+❌ "Connection timeout"
+   → Check internet
+   → Port 587 phải mở
+   → Host: smtp.gmail.com
+
+❌ Email không nhận được
+   → Check spam folder
+   → Kiểm tra logs: docker-compose logs api
+   → Restart API: docker-compose restart api
+
+❌ "Too many login attempts"
+   → Chờ 30 phút
+   → Kiểm tra logs lỗi
+   → Restart API
+
+╔════════════════════════════════════════════════════════════════╗
+║          📚 POSTMAN COLLECTION TEST                           ║
+╚════════════════════════════════════════════════════════════════╝
+
+1. Mở Postman
+2. Import file: CueMasters_Email_API.postman_collection.json
+3. Test requests:
+   - Email Status
+   - Send Direct Email (to Gmail)
+   - Send Test Email (via Queue to Gmail)
+
+╔════════════════════════════════════════════════════════════════╗
+║          📊 ARCHITECTURE                                      ║
+╚════════════════════════════════════════════════════════════════╝
+
+Test Email Request
+        ↓
+   API Endpoint
+        ↓
+  RabbitMQ Queue ← (send-test uses queue)
+        ↓
+EmailMessageConsumerWorker
+        ↓
+SmtpEmailSenderService
+        ↓
+Gmail SMTP (smtp.gmail.com:587)
+        ↓
+📧 Your Gmail Inbox
+
+╔════════════════════════════════════════════════════════════════╗
+║          🎯 QUICK COMMANDS                                    ║
+╚════════════════════════════════════════════════════════════════╝
+
+# Tất cả lệnh hữu ích
+docker-compose logs -f api                    # Watch logs
+docker-compose ps                              # Check status
+docker-compose restart api                    # Restart API
+docker-compose down && docker-compose up -d  # Full restart
+
+# Test endpoints
+curl http://localhost:9080/swagger            # Swagger UI
+curl http://localhost:15672                   # RabbitMQ UI
+curl http://localhost:9080/api/email/status  # Email status
+
+╔════════════════════════════════════════════════════════════════╗
+║          ⚡ AUTO TEST SCRIPT                                  ║
+╚════════════════════════════════════════════════════════════════╝
+
+Hoặc chạy script tự động:
+
+./test-email.sh 'abcdefghijklmnop'
+
+Script sẽ:
+✅ Check API status
+✅ Restart with new settings
+✅ Verify email service enabled
+✅ Send direct email test
+✅ Send queue-based test
+✅ Check RabbitMQ queue
+✅ Show recent logs
+
+╔════════════════════════════════════════════════════════════════╗
+║          📖 DOCUMENTATION                                     ║
+╚════════════════════════════════════════════════════════════════╝
+
+Đọc thêm:
+  - GMAIL_SETUP.md - Chi tiết Gmail setup
+  - DOCKER_SETUP.md - Docker config
+  - README_DOCKER.md - Vietnamese guide
+  - .env - Environment variables
+
+╔════════════════════════════════════════════════════════════════╗
+║          ✅ READY TO TEST!                                   ║
+╚════════════════════════════════════════════════════════════════╝
+
+1. Get App Password từ Gmail
+2. Update .env file
+3. Restart API
+4. Test endpoints
+5. Check inbox!
+
+Good luck! 🚀
+
+EOF
